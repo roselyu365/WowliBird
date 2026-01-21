@@ -8,7 +8,7 @@ import { PhotoMessage, AICoachResponse, User, WowliState } from '../types';
 // 开发时使用本地 IP，之后可配置
 // 请替换为你 Mac 的实际 IP 地址
 const API_BASE = __DEV__
-  ? 'http://192.168.1.100:3000'  // ⚠️ 替换为你的 Mac IP
+  ? 'http://100.115.212.91:3000'  // ⚠️ 替换为你的 Mac IP
   : 'https://api.wowli.app';
 
 let socket: Socket | null = null;

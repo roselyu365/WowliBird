@@ -1,6 +1,6 @@
 /**
  * 相机/拍照页面
- * 从 wowliUI/pages/Camera.tsx 转换
+ * Expo 版本
  */
 
 import React, { useState } from 'react';
@@ -12,39 +12,43 @@ import {
   Image,
   TextInput,
   SafeAreaView,
-  StatusBar,
   Alert,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { launchCamera, launchImageLibrary } from 'react-native-image-picker';
-import LinearGradient from 'react-native-linear-gradient';
+import { StatusBar } from 'expo-status-bar';
+import { useRouter } from 'expo-router';
+import * as ImagePicker from 'expo-image-picker';
+import { LinearGradient } from 'expo-linear-gradient';
 
 import COLORS from '../theme/colors';
-import { SPACING, RADIUS } from '../theme/styles';
-import { RootStackParamList } from '../types';
+import { SPACING } from '../theme/styles';
 
 interface Props {
   onPost: (imageBase64: string, caption: string) => void;
 }
 
-type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
-
 const CameraScreen: React.FC<Props> = ({ onPost }) => {
-  const navigation = useNavigation<NavigationProp>();
+  const router = useRouter();
   const [preview, setPreview] = useState<string | null>(null);
   const [caption, setCaption] = useState('');
 
   // 打开相机
   const openCamera = async () => {
     try {
-      const result = await launchCamera({
-        mediaType: 'photo',
+      const permission = await ImagePicker.requestCameraPermissionsAsync();
+      if (!permission.granted) {
+        Alert.alert('权限不足', '需要相机权限才能拍照');
+        return;
+      }
+
+      const result = await ImagePicker.launchCameraAsync({
+        mediaTypes: ['images'],
         quality: 0.8,
-        includeBase64: true,
+        base64: true,
+        allowsEditing: true,
+        aspect: [1, 1],
       });
 
-      if (result.assets && result.assets[0]) {
+      if (!result.canceled && result.assets[0]) {
         const asset = result.assets[0];
         if (asset.base64) {
           setPreview(`data:image/jpeg;base64,${asset.base64}`);
@@ -61,13 +65,21 @@ const CameraScreen: React.FC<Props> = ({ onPost }) => {
   // 打开相册
   const openLibrary = async () => {
     try {
-      const result = await launchImageLibrary({
-        mediaType: 'photo',
+      const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!permission.granted) {
+        Alert.alert('权限不足', '需要相册权限才能选择照片');
+        return;
+      }
+
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['images'],
         quality: 0.8,
-        includeBase64: true,
+        base64: true,
+        allowsEditing: true,
+        aspect: [1, 1],
       });
 
-      if (result.assets && result.assets[0]) {
+      if (!result.canceled && result.assets[0]) {
         const asset = result.assets[0];
         if (asset.base64) {
           setPreview(`data:image/jpeg;base64,${asset.base64}`);
@@ -85,7 +97,7 @@ const CameraScreen: React.FC<Props> = ({ onPost }) => {
   const handleSubmit = () => {
     if (preview) {
       onPost(preview, caption || '看看我的今日瞬间');
-      navigation.goBack();
+      router.back();
     }
   };
 
@@ -97,13 +109,13 @@ const CameraScreen: React.FC<Props> = ({ onPost }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar style="light" />
 
       {/* 顶部栏 */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.closeButton}
-          onPress={() => navigation.goBack()}
+          onPress={() => router.back()}
         >
           <Text style={styles.closeIcon}>✕</Text>
         </TouchableOpacity>

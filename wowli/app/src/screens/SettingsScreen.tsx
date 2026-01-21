@@ -1,5 +1,6 @@
 /**
  * 设置页面
+ * Expo 版本
  */
 
 import React from 'react';
@@ -13,19 +14,16 @@ import {
   Alert,
   Share,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useRouter } from 'expo-router';
 
 import COLORS from '../theme/colors';
 import { SPACING } from '../theme/styles';
-import { RootStackParamList, User } from '../types';
+import { User } from '../types';
 
 interface Props {
   user: User | null;
   onLogout: () => void;
 }
-
-type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const SETTINGS_SECTIONS = [
   {
@@ -53,7 +51,7 @@ const SETTINGS_SECTIONS = [
 ];
 
 const SettingsScreen: React.FC<Props> = ({ user, onLogout }) => {
-  const navigation = useNavigation<NavigationProp>();
+  const router = useRouter();
 
   const handleAction = async (action: string) => {
     switch (action) {
@@ -69,10 +67,10 @@ const SettingsScreen: React.FC<Props> = ({ user, onLogout }) => {
         }
         break;
       case 'space':
-        navigation.navigate('WowliSpace');
+        router.push('/wowli-space');
         break;
       case 'widget':
-        navigation.navigate('WidgetGuide');
+        Alert.alert('小组件设置', '请在 iOS 主屏幕长按 → 添加小组件 → 搜索 Wowli');
         break;
       case 'notifications':
       case 'darkmode':
@@ -96,7 +94,7 @@ const SettingsScreen: React.FC<Props> = ({ user, onLogout }) => {
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => navigation.goBack()}
+          onPress={() => router.back()}
         >
           <Text style={styles.backIcon}>‹</Text>
         </TouchableOpacity>

@@ -1,6 +1,6 @@
 /**
  * 回复页面 - AI 教练指导
- * 从 wowliUI/pages/Reply.tsx 转换
+ * Expo 版本
  */
 
 import React, { useState, useEffect } from 'react';
@@ -15,17 +15,15 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
-  ActivityIndicator,
 } from 'react-native';
-import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import LinearGradient from 'react-native-linear-gradient';
+import { useRouter } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
 
 import WowliPet from '../components/WowliPet';
 import { analyzePhotoForCoaching } from '../services/api';
 import COLORS from '../theme/colors';
-import { SPACING, RADIUS } from '../theme/styles';
-import { RootStackParamList, PhotoMessage, AICoachResponse, User } from '../types';
+import { SPACING } from '../theme/styles';
+import { PhotoMessage, AICoachResponse, User } from '../types';
 
 interface Props {
   user: User;
@@ -33,15 +31,11 @@ interface Props {
   onReply: (msgId: string, replyText: string) => void;
 }
 
-type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
-type ReplyRouteProp = RouteProp<RootStackParamList, 'Reply'>;
-
 const ReplyScreen: React.FC<Props> = ({ user, history, onReply }) => {
-  const navigation = useNavigation<NavigationProp>();
-  const route = useRoute<ReplyRouteProp>();
-  const { messageId } = route.params;
+  const router = useRouter();
 
-  const msg = history.find((m) => m.id === messageId);
+  // 获取最新一条未回复的消息
+  const msg = history.find((m) => !m.reply && m.senderId !== user.id) || history[0];
 
   const [replyText, setReplyText] = useState('');
   const [aiAnalysis, setAiAnalysis] = useState<AICoachResponse | null>(null);
@@ -79,7 +73,7 @@ const ReplyScreen: React.FC<Props> = ({ user, history, onReply }) => {
   const handleSubmit = () => {
     if (msg && replyText) {
       onReply(msg.id, replyText);
-      navigation.goBack();
+      router.back();
     }
   };
 
@@ -107,7 +101,7 @@ const ReplyScreen: React.FC<Props> = ({ user, history, onReply }) => {
         <View style={styles.header}>
           <TouchableOpacity
             style={styles.backButton}
-            onPress={() => navigation.goBack()}
+            onPress={() => router.back()}
           >
             <Text style={styles.backIcon}>‹</Text>
           </TouchableOpacity>

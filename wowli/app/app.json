@@ -1,4 +1,45 @@
 {
-  "name": "Wowli",
-  "displayName": "Wowli"
+  "expo": {
+    "name": "Wowli",
+    "slug": "wowli",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "scheme": "wowli",
+    "splash": {
+      "image": "./src/assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFF5F5"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.wowli.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/adaptive-icon.png",
+        "backgroundColor": "#FFF5F5"
+      },
+      "package": "com.wowli.app"
+    },
+    "web": {
+      "favicon": "./src/assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "允许 Wowli 访问您的相册，与家人分享美好瞬间",
+          "cameraPermission": "允许 Wowli 使用相机，记录温馨时刻"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
 }

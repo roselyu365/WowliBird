@@ -1,6 +1,6 @@
 /**
  * Wowli 空间 - 宠物状态和成就
- * 从 wowliUI/pages/WowliSpace.tsx 转换
+ * Expo 版本
  */
 
 import React from 'react';
@@ -12,20 +12,17 @@ import {
   SafeAreaView,
   ScrollView,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { useRouter } from 'expo-router';
 
 import WowliPet from '../components/WowliPet';
 import COLORS from '../theme/colors';
-import { SPACING, RADIUS, FONT_SIZE } from '../theme/styles';
-import { RootStackParamList, WowliState } from '../types';
+import { SPACING } from '../theme/styles';
+import { WowliState } from '../types';
 
 interface Props {
   wowli: WowliState;
   onFeed?: () => void;
 }
-
-type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const ACHIEVEMENTS = [
   { icon: '📸', label: '分享达人', color: '#FED7AA', textColor: '#FB923C', unlocked: true },
@@ -35,7 +32,7 @@ const ACHIEVEMENTS = [
 ];
 
 const WowliSpaceScreen: React.FC<Props> = ({ wowli, onFeed }) => {
-  const navigation = useNavigation<NavigationProp>();
+  const router = useRouter();
 
   const getMoodText = () => {
     if (wowli.hunger > 50) {
@@ -50,7 +47,7 @@ const WowliSpaceScreen: React.FC<Props> = ({ wowli, onFeed }) => {
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => navigation.goBack()}
+          onPress={() => router.back()}
         >
           <Text style={styles.backIcon}>‹</Text>
         </TouchableOpacity>

@@ -1,6 +1,6 @@
 /**
  * 主页 - 照片流
- * 从 wowliUI/pages/Home.tsx 转换
+ * Expo 版本
  */
 
 import React from 'react';
@@ -12,16 +12,15 @@ import {
   TouchableOpacity,
   Image,
   SafeAreaView,
-  StatusBar,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import LinearGradient from 'react-native-linear-gradient';
+import { StatusBar } from 'expo-status-bar';
+import { useRouter } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
 
 import WowliPet from '../components/WowliPet';
 import COLORS from '../theme/colors';
-import { SPACING, RADIUS, FONT_SIZE } from '../theme/styles';
-import { RootStackParamList, User, WowliState, PhotoMessage } from '../types';
+import { SPACING, FONT_SIZE } from '../theme/styles';
+import { User, WowliState, PhotoMessage } from '../types';
 
 interface Props {
   user: User;
@@ -29,10 +28,8 @@ interface Props {
   history: PhotoMessage[];
 }
 
-type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
-
 const HomeScreen: React.FC<Props> = ({ user, wowli, history }) => {
-  const navigation = useNavigation<NavigationProp>();
+  const router = useRouter();
 
   // 按日期分组消息
   const groupedHistory = history.reduce((groups: { [key: string]: PhotoMessage[] }, msg) => {
@@ -47,13 +44,13 @@ const HomeScreen: React.FC<Props> = ({ user, wowli, history }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar style="dark" />
 
       {/* 顶部栏 */}
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.avatarContainer}
-          onPress={() => navigation.navigate('WowliSpace')}
+          onPress={() => router.push('/wowli-space')}
         >
           <View style={styles.avatarWrapper}>
             <WowliPet size="sm" mood={wowli.mood} />
@@ -73,7 +70,7 @@ const HomeScreen: React.FC<Props> = ({ user, wowli, history }) => {
 
         <TouchableOpacity
           style={styles.settingsButton}
-          onPress={() => navigation.navigate('Settings')}
+          onPress={() => router.push('/settings')}
         >
           <Text style={styles.settingsIcon}>⚙️</Text>
         </TouchableOpacity>
@@ -82,7 +79,7 @@ const HomeScreen: React.FC<Props> = ({ user, wowli, history }) => {
       {/* 顶部互动入口 */}
       <TouchableOpacity
         style={styles.interactionCard}
-        onPress={() => navigation.navigate('WowliSpace')}
+        onPress={() => router.push('/wowli-space')}
       >
         <LinearGradient
           colors={[COLORS.primary, COLORS.secondary]}
@@ -114,7 +111,7 @@ const HomeScreen: React.FC<Props> = ({ user, wowli, history }) => {
               <TouchableOpacity
                 key={msg.id}
                 style={styles.messageCard}
-                onPress={() => navigation.navigate('Reply', { messageId: msg.id })}
+                onPress={() => router.push('/reply')}
                 activeOpacity={0.95}
               >
                 {/* 照片 */}
@@ -185,7 +182,7 @@ const HomeScreen: React.FC<Props> = ({ user, wowli, history }) => {
 
           <TouchableOpacity
             style={styles.addButton}
-            onPress={() => navigation.navigate('Camera')}
+            onPress={() => router.push('/camera')}
           >
             <LinearGradient
               colors={[COLORS.primary, COLORS.secondary]}
@@ -197,7 +194,7 @@ const HomeScreen: React.FC<Props> = ({ user, wowli, history }) => {
 
           <TouchableOpacity
             style={styles.navItem}
-            onPress={() => navigation.navigate('WowliSpace')}
+            onPress={() => router.push('/wowli-space')}
           >
             <Text style={styles.navIcon}>🐾</Text>
           </TouchableOpacity>
